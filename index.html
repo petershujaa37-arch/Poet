@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Question</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #ffeef8;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        h1 { color: #d63384; }
+        p { font-size: 1.2rem; color: #555; }
+
+        .btn-group {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 1rem;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        #yesBtn {
+            background-color: #ff4d6d;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #adb5bd;
+            color: white;
+            position: absolute; /* Allows it to move freely */
+        }
+
+        #successPage {
+            display: none;
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            color: #ff4d6d;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="questionPage" class="container">
+        <div class="heart-icon">❤️</div>
+        <h1>Will you be my Valentine?</h1>
+        <p>You're the best thing that's ever happened to me.</p>
+        <div class="btn-group">
+            <button id="yesBtn" onclick="showSuccess()">Yes!</button>
+            <button id="noBtn" onmouseover="moveButton()">No</button>
+        </div>
+    </div>
+
+    <div id="successPage" class="container">
+        <div class="heart-icon">🎉</div>
+        <h1>Yay! ❤️</h1>
+        <p>Thank you, love, for being there. I am the luckiest person in the world!</p>
+        <p style="font-size: 0.9rem; color: #888;">(I knew you couldn't say no!)</p>
+    </div>
+
+    <script>
+        // Function to move the "No" button
+        function moveButton() {
+            const noBtn = document.getElementById('noBtn');
+            
+            // Calculate random positions within the window
+            // Subtracting button width/height to keep it inside the screen
+            const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+            const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+
+            noBtn.style.left = x + 'px';
+            noBtn.style.top = y + 'px';
+        }
+
+        // Function to switch pages
+        function showSuccess() {
+            document.getElementById('questionPage').style.display = 'none';
+            document.getElementById('successPage').style.display = 'block';
+            
+            // Optional: Background color change
+            document.body.style.backgroundColor = '#ffc8dd';
+        }
+    </script>
+</body>
+</html>
